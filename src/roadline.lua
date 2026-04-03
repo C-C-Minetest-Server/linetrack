@@ -42,6 +42,35 @@ advtrains.register_tracks("roadline", {
     get_additional_definiton = advtrains.atc_function
 }, advtrains.trackpresets.t_30deg_straightonly)
 
+advtrains.cargo.register_cargo_track(
+	"roadline",
+	{
+        nodename_prefix = "linetrack:roadtrack",
+        texture_prefix = "advtrains_rtrack",
+        models_prefix = "advtrains_ltrack",
+        models_suffix = ".obj",
+        shared_texture = "linetrack_road_line",
+		description = {
+			['loading'] = S("Cargo Loading Road Track"),
+			['unloading'] = S("Cargo Unloading Road Track")
+		},
+		circular_crafting = true,
+        get_additional_definiton = function()
+            return {
+                groups = {
+                    advtrains_track = 1,
+                    advtrains_track_roadline = 1,
+                    save_in_at_nodedb = 1,
+                    dig_immediate = 2,
+                    not_blocking_trains = 1,
+                },
+                use_texture_alpha = "blend",
+            }
+        end
+	},
+	advtrains.trackpresets.t_30deg_straightonly
+)
+
 if linetrack.use_luaautomation then
     local lua_rail_def = core.registered_nodes["advtrains_luaautomation:dtrack_st"]
 

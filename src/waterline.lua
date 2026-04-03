@@ -78,9 +78,25 @@ advtrains.register_tracks("waterline", {
     shared_texture = "linetrack_atc.png",
     description = S("ATC controller Water Line Track"),
     formats = {},
+    suitable_substrate = suitable_substrate,
     get_additional_definiton = advtrains.atc_function
 }, advtrains.trackpresets.t_30deg_straightonly)
 
+advtrains.cargo.register_cargo_track("waterline",
+    {
+		nodename_prefix = "linetrack:watertrack",
+		texture_prefix = "advtrains_ltrack_atc",
+		models_prefix = "advtrains_ltrack",
+		models_suffix = ".obj",
+		shared_texture = "advtrains_dtrack_shared",
+		description = {
+			['loading'] = S("Cargo Loading Water Track"),
+			['unloading'] = S("Cargo Unloading Water Track")
+		},
+        suitable_substrate = suitable_substrate,
+		circular_crafting = true,
+    }
+)
 if linetrack.use_luaautomation then
     local lua_rail_def = core.registered_nodes["advtrains_luaautomation:dtrack_st"]
 
@@ -192,6 +208,8 @@ for _, name in ipairs({
     "linetrack:watertrack_placer",
     "linetrack:watertrack_slopeplacer",
     "linetrack:watertrack_atc_placer",
+    "linetrack:watertrack_load_placer",
+    "linetrack:watertrack_unload_placer",
     "linetrack:watertrack_lua_placer",
     "linetrack:watertrack_stn_placer",
     "linetrack:watertrack_spd_placer",
